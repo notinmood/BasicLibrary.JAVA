@@ -7,12 +7,11 @@
     <groupId>com.diyipingce</groupId>
     <artifactId>BasicLibrary.JAVA</artifactId>
     <version>1.0.0</version>
-    <packaging>jar</packaging>
 
     <!-- 2. 项目元数据 -->
     <name>BasicLibrary.JAVA</name>
     <description>This is a basic library for JAVA programming.</description>
-    <url>https://github.com/yourname/your-repo</url>
+    <url>https://github.com/notinmood/BasicLibrary.JAVA</url>
 
     <licenses>
         <license>
@@ -23,15 +22,15 @@
 
     <developers>
         <developer>
-            <name>Your Name</name>
-            <email>you@example.com</email>
+            <name>山东解大劦</name>
+            <email>9727005@qq.com</email>
         </developer>
     </developers>
 
     <scm>
-        <connection>scm:git:git://github.com/yourname/your-repo.git</connection>
-        <developerConnection>scm:git:ssh://github.com:yourname/your-repo.git</developerConnection>
-        <url>https://github.com/yourname/your-repo</url>
+        <connection>scm:git:git://github.com/notinmood/BasicLibrary.JAVA.git</connection>
+        <developerConnection>scm:git:ssh://github.com:notinmood/BasicLibrary.JAVA.git</developerConnection>
+        <url>https://github.com/notinmood/BasicLibrary.JAVA</url>
     </scm>
 
     <!-- 3. 发布仓库地址 -->
@@ -77,7 +76,7 @@
                         <id>attach-sources</id>
                         <phase>package</phase>
                         <goals>
-                            <goal>jar</goal>
+                            <goal>jar-no-fork</goal>
                         </goals>
                     </execution>
                 </executions>
