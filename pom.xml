@@ -70,11 +70,11 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-source-plugin</artifactId>
-                <version>3.3.0</version>
+                <version>3.3.0</version> <!-- 建议使用最新版本 -->
                 <executions>
                     <execution>
                         <id>attach-sources</id>
-                        <phase>package</phase>
+                        <!-- 建议使用 jar-no-fork 目标 :cite[1] -->
                         <goals>
                             <goal>jar-no-fork</goal>
                         </goals>
@@ -84,13 +84,14 @@
 
             <!-- Javadoc 插件 - 官方要求 -->
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.3.0</version>
+                <version>3.6.0</version> <!-- 建议使用最新版本 -->
                 <configuration>
-                    <additionalOptions>
-                        <!-- 跳过严格的 JavaDoc 检查 -->
-                        <additionalOption>-Xdoclint:none</additionalOption>
-                    </additionalOptions>
+                    <!-- 设置编码防止中文乱码 :cite[2] -->
+                    <encoding>UTF-8</encoding>
+                    <charset>UTF-8</charset>
+                    <docencoding>UTF-8</docencoding>
                 </configuration>
                 <executions>
                     <execution>
