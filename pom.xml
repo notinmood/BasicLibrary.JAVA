@@ -6,7 +6,7 @@
 
     <groupId>com.diyipingce</groupId>
     <artifactId>BasicLibrary.JAVA</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.2</version>
 
     <!-- 2. 项目元数据 -->
     <name>BasicLibrary.JAVA</name>
@@ -51,6 +51,26 @@
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>RELEASE</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>RELEASE</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.jetbrains</groupId>
+            <artifactId>annotations</artifactId>
+            <version>13.0</version>
+            <scope>compile</scope>
+        </dependency>
+    </dependencies>
     <build>
         <!-- 使用 Sonatype Central 官方推荐的插件 -->
         <plugins>
@@ -74,7 +94,7 @@
                 <executions>
                     <execution>
                         <id>attach-sources</id>
-                        <!-- 建议使用 jar-no-fork 目标 :cite[1] -->
+                        <!-- 建议使用 jar-no-fork 目标 -->
                         <goals>
                             <goal>jar-no-fork</goal>
                         </goals>
@@ -88,7 +108,7 @@
                 <artifactId>maven-javadoc-plugin</artifactId>
                 <version>3.6.0</version> <!-- 建议使用最新版本 -->
                 <configuration>
-                    <!-- 设置编码防止中文乱码 :cite[2] -->
+                    <!-- 设置编码防止中文乱码 -->
                     <encoding>UTF-8</encoding>
                     <charset>UTF-8</charset>
                     <docencoding>UTF-8</docencoding>
