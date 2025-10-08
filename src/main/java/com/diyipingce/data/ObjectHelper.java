@@ -10,6 +10,8 @@
 
 package com.diyipingce.data;
 
+import java.util.Collection;
+
 public class ObjectHelper {
     private ObjectHelper() {
     }
@@ -30,6 +32,14 @@ public class ObjectHelper {
         if (obj instanceof String s) {
             return s.isEmpty();
         }
+
+        if (obj instanceof Collection) {
+            return ((Collection<?>) obj).isEmpty();
+        }
+        //if (files == null || files.length == 0) {
+        //    System.out.println("当前目录下没有文件或目录");
+        //    return;
+        //}
 
         return false;
     }

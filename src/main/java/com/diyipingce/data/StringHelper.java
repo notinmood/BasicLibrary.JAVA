@@ -3,21 +3,35 @@ package com.diyipingce.data;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
+/**
+ * 字符串处理工具类
+ */
 public class StringHelper {
     private StringHelper() {
     }
 
-    public static String reverseString(String str) {
-        if (str == null) {
+    /**
+     * 反转字符串
+     * @param original 待反转的字符串
+     * @return 反转后的字符串
+     */
+    public static String reverseString(String original) {
+        if (original == null) {
             return null;
         }
         StringBuilder sb = new StringBuilder();
-        for (int i = str.length() - 1; i >= 0; i--) {
-            sb.append(str.charAt(i));
+        for (int i = original.length() - 1; i >= 0; i--) {
+            sb.append(original.charAt(i));
         }
         return sb.toString();
     }
 
+    /**
+     * 合并数组的元素为字符串
+     * @param arr 待合并的数组
+     * @param delimiter 分隔符
+     * @return 合并后的字符串
+     */
     public static String implode(String[] arr, String delimiter) {
         if (arr == null) {
             return null;
@@ -30,6 +44,12 @@ public class StringHelper {
         return String.join(delimiter, arr);
     }
 
+    /**
+     * 分割字符串为数组
+     * @param original 待分割的字符串
+     * @param delimiter 分隔符
+     * @return 分割后的数组
+     */
     @NotNull
     @Contract(value = "null, _ -> new; !null, null -> new", pure = true)
     public static String[] explode(String original, String delimiter) {

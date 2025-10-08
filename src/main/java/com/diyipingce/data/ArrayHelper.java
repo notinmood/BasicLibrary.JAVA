@@ -16,6 +16,13 @@ public class ArrayHelper {
     private ArrayHelper() {
     }
 
+    /**
+     * 将数组转换为字符串，并用指定分隔符连接
+     * @param arr 待转换的数组
+     * @param delimiter 分隔符
+     * @return 转换后的字符串
+     * @param <T> 数组元素类型
+     */
     public static <T> String implode(List<T> arr, String delimiter) {
         if (arr == null || arr.isEmpty()) {
             return null;
