@@ -6,7 +6,7 @@
 
     <groupId>com.diyipingce</groupId>
     <artifactId>BasicLibrary.JAVA</artifactId>
-    <version>1.0.2</version>
+    <version>1.0.3</version>
 
     <!-- 2. 项目元数据 -->
     <name>BasicLibrary.JAVA</name>
@@ -137,6 +137,13 @@
                         </goals>
                     </execution>
                 </executions>
+                <configuration>
+                    <gpgArguments>
+                        <arg>--pinentry-mode</arg>
+                        <arg>loopback</arg>
+                        <arg>--batch</arg>
+                    </gpgArguments>
+                </configuration>
             </plugin>
         </plugins>
     </build>

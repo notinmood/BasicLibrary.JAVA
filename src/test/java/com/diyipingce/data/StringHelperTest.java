@@ -111,4 +111,29 @@ class StringHelperTest {
     void testExplode连续的分隔符() {
         assertArrayEquals(new String[]{"a", "", "b", "", "c"}, StringHelper.explode("a,,b,,c", ","));
     }
+
+
+    @Test
+    void testLowerCaseFirstLetter() {
+        assertEquals("hello", StringHelper.lowerCaseFirstLetter("Hello"));
+        assertEquals("world", StringHelper.lowerCaseFirstLetter("World"));
+        assertEquals("java", StringHelper.lowerCaseFirstLetter("Java"));
+        assertEquals("", StringHelper.lowerCaseFirstLetter(""));
+        assertNull(StringHelper.lowerCaseFirstLetter(null));
+        assertEquals("123ABC", StringHelper.lowerCaseFirstLetter("123ABC"));
+        assertEquals("h", StringHelper.lowerCaseFirstLetter("H"));
+    }
+
+    @Test
+    void testUpperCaseFirstLetter() {
+        assertEquals("Hello", StringHelper.upperCaseFirstLetter("hello"));
+        assertEquals("World", StringHelper.upperCaseFirstLetter("world"));
+        assertEquals("Java", StringHelper.upperCaseFirstLetter("java"));
+        assertEquals("", StringHelper.upperCaseFirstLetter(""));
+        assertNull(StringHelper.upperCaseFirstLetter(null));
+        assertEquals("123abc", StringHelper.upperCaseFirstLetter("123abc"));
+        assertEquals("H", StringHelper.upperCaseFirstLetter("h"));
+    }
+
+
 }

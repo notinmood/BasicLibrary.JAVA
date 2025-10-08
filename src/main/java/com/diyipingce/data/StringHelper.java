@@ -41,4 +41,28 @@ public class StringHelper {
         }
         return original.split(delimiter);
     }
+
+    /**
+     * 将字符串的第一个字母转为小写
+     * @param value 待处理的字符串
+     * @return 返回首字母小写的字符串
+     */
+    public static String lowerCaseFirstLetter(String value) {
+        if (value == null || value.isEmpty()) return value;
+        char[] val = value.toCharArray();
+        val[0] = Character.toLowerCase(val[0]);
+        return new String(val);
+    }
+
+    /**
+     * 将字符串的第一个字母转为大写
+     * @param value 待处理的字符串
+     * @return 返回首字母大写的字符串
+     */
+    public static String upperCaseFirstLetter(String value) {
+        if (value == null || value.isEmpty()) return value;
+        char[] val = value.toCharArray();
+        val[0] = Character.toUpperCase(val[0]);
+        return new String(val);
+    }
 }
