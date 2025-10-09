@@ -15,6 +15,11 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class StringHelperTest {
+    @Test
+    void testSingle() {
+        assertTrue(StringHelper.isEndsWith("abc", ""));
+    }
+
 
     @Test
         // 测试反转字符串的正常情况
@@ -135,5 +140,56 @@ class StringHelperTest {
         assertEquals("H", StringHelper.upperCaseFirstLetter("h"));
     }
 
+    // 测试 isEndsWith 方法
+    @Test
+    void testIsEndsWith() {
+        // 测试参数为空的情况
+        // noinspection all
+        assertFalse(StringHelper.isEndsWith(null, "abc"));
+        // noinspection all
+        assertFalse(StringHelper.isEndsWith("abc", (String[]) null));
+        assertTrue(StringHelper.isEndsWith("abc", new String[0]));
 
+        // 测试常规情况
+        assertTrue(StringHelper.isEndsWith("hello world", "world"));
+        assertFalse(StringHelper.isEndsWith("hello world", "hello"));
+        assertTrue(StringHelper.isEndsWith("hello world", "hello", "world"));
+        assertFalse(StringHelper.isEndsWith("hello world", "test", "sample"));
+
+        // 测试空字符串的情况
+        assertTrue(StringHelper.isEndsWith("", ""));
+        assertFalse(StringHelper.isEndsWith("", "abc"));
+        assertTrue(StringHelper.isEndsWith("abc", ""));
+
+        // 测试大小写敏感
+        assertFalse(StringHelper.isEndsWith("Hello World", "world"));
+        assertTrue(StringHelper.isEndsWith("Hello World", "World"));
+    }
+
+
+    // 测试 isStartsWith 方法
+    @Test
+    void testIsStartsWith() {
+        // 测试参数为空的情况
+        // noinspection all
+        assertFalse(StringHelper.isStartsWith(null, "abc"));
+        // noinspection all
+        assertFalse(StringHelper.isStartsWith("abc", (String[]) null));
+        assertTrue(StringHelper.isStartsWith("abc", new String[0]));
+
+        // 测试常规情况
+        assertTrue(StringHelper.isStartsWith("hello world", "hello"));
+        assertFalse(StringHelper.isStartsWith("hello world", "world"));
+        assertTrue(StringHelper.isStartsWith("hello world", "hello", "world"));
+        assertFalse(StringHelper.isStartsWith("hello world", "test", "sample"));
+
+        // 测试空字符串的情况
+        assertTrue(StringHelper.isStartsWith("", ""));
+        assertFalse(StringHelper.isStartsWith("", "abc"));
+        assertTrue(StringHelper.isStartsWith("abc", ""));
+
+        // 测试大小写敏感
+        assertFalse(StringHelper.isStartsWith("Hello World", "hello"));
+        assertTrue(StringHelper.isStartsWith("Hello World", "Hello"));
+    }
 }

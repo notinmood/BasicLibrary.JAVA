@@ -12,6 +12,7 @@ public class StringHelper {
 
     /**
      * 反转字符串
+     *
      * @param original 待反转的字符串
      * @return 反转后的字符串
      */
@@ -28,7 +29,8 @@ public class StringHelper {
 
     /**
      * 合并数组的元素为字符串
-     * @param arr 待合并的数组
+     *
+     * @param arr       待合并的数组
      * @param delimiter 分隔符
      * @return 合并后的字符串
      */
@@ -46,7 +48,8 @@ public class StringHelper {
 
     /**
      * 分割字符串为数组
-     * @param original 待分割的字符串
+     *
+     * @param original  待分割的字符串
      * @param delimiter 分隔符
      * @return 分割后的数组
      */
@@ -64,6 +67,7 @@ public class StringHelper {
 
     /**
      * 将字符串的第一个字母转为小写
+     *
      * @param value 待处理的字符串
      * @return 返回首字母小写的字符串
      */
@@ -76,6 +80,7 @@ public class StringHelper {
 
     /**
      * 将字符串的第一个字母转为大写
+     *
      * @param value 待处理的字符串
      * @return 返回首字母大写的字符串
      */
@@ -84,5 +89,51 @@ public class StringHelper {
         char[] val = value.toCharArray();
         val[0] = Character.toUpperCase(val[0]);
         return new String(val);
+    }
+
+    /**
+     * 判断字符串是否以指定字符串结尾
+     * @param whole 全量字符串
+     * @param end 结尾字符串
+     * @return 是否以指定字符串结尾
+     */
+    public static boolean isEndsWith(String whole, String... end) {
+        if (whole == null || end == null) {
+            return false;
+        }
+
+        if (end.length == 0) {
+            return true;
+        }
+
+        for (String s : end) {
+            if (whole.endsWith(s)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * 判断字符串是否以指定字符串开头
+     * @param whole 全量字符串
+     * @param start 开头字符串
+     * @return 是否以指定字符串开头
+     */
+    public static boolean isStartsWith(String whole, String... start) {
+        if (whole == null || start == null) {
+            return false;
+        }
+
+        if (start.length == 0) {
+            return true;
+        }
+
+        for (String s : start) {
+            if (whole.startsWith(s)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
