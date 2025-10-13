@@ -25,6 +25,7 @@ public class ObjectHelper {
     //}
 
     public static <T> boolean empty(T obj) {
+        // noinspection all
         if (obj == null) {
             return true;
         }

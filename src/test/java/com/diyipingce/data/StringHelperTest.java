@@ -148,6 +148,7 @@ class StringHelperTest {
         assertFalse(StringHelper.isEndsWith(null, "abc"));
         // noinspection all
         assertFalse(StringHelper.isEndsWith("abc", (String[]) null));
+        // noinspection all
         assertTrue(StringHelper.isEndsWith("abc", new String[0]));
 
         // 测试常规情况
@@ -175,6 +176,7 @@ class StringHelperTest {
         assertFalse(StringHelper.isStartsWith(null, "abc"));
         // noinspection all
         assertFalse(StringHelper.isStartsWith("abc", (String[]) null));
+        // noinspection all
         assertTrue(StringHelper.isStartsWith("abc", new String[0]));
 
         // 测试常规情况
@@ -191,5 +193,127 @@ class StringHelperTest {
         // 测试大小写敏感
         assertFalse(StringHelper.isStartsWith("Hello World", "hello"));
         assertTrue(StringHelper.isStartsWith("Hello World", "Hello"));
+    }
+
+    @Test
+    void testToIntWithNull() {
+        assertEquals(0, StringHelper.toInt(null));
+    }
+
+    @Test
+    void testToIntWithValidString() {
+        assertEquals(123, StringHelper.toInt("123"));
+    }
+
+    @Test
+    void testToIntWithInvalidString() {
+        assertEquals(0.0, StringHelper.toInt("abc"));
+    }
+
+    @Test
+    void testToDoubleWithNull() {
+        assertEquals(0.0, StringHelper.toDouble(null), 0.0);
+    }
+
+    @Test
+    void testToDoubleWithValidString() {
+        assertEquals(123.45, StringHelper.toDouble("123.45"), 0.0);
+    }
+
+    @Test
+    void testToDoubleWithInvalidString() {
+        assertEquals(0.0, StringHelper.toDouble("abc"));
+    }
+
+    @Test
+    void testFromNumberWithZero() {
+        assertEquals("0.0", StringHelper.fromNumber(0.0));
+    }
+
+    @Test
+    void testFromNumberWithPositiveDouble() {
+        assertEquals("123.45", StringHelper.fromNumber(123.45));
+    }
+
+    @Test
+    void testFromNumberWithNegativeDouble() {
+        assertEquals("-123.45", StringHelper.fromNumber(-123.45));
+    }
+
+    @Test
+    void testFromNumberWithLargeDouble() {
+        assertEquals("1.23456789E8", StringHelper.fromNumber(123456789.0));
+    }
+
+    @Test
+    void testFromNumberWithSmallDouble() {
+        assertEquals("1.23456789E-8", StringHelper.fromNumber(0.0000000123456789));
+    }
+
+
+    @Test
+    void testPadBefore() {
+        // 测试正常情况
+        String original = "123";
+        char padChar = '0';
+        int wholeLength = 6;
+        String expected = "000123";
+        String result = StringHelper.padBefore(original, padChar, wholeLength);
+        assertEquals(expected, result, "结果应符合预期");
+
+        // 测试 original 长度大于 wholeLength 的情况
+        original = "123456789";
+        wholeLength = 5;
+        expected = "123456789";
+        result = StringHelper.padBefore(original, padChar, wholeLength);
+        assertEquals(expected, result, "结果应符合预期");
+
+        // 测试 original 长度等于 wholeLength 的情况
+        original = "123456";
+        wholeLength = 6;
+        expected = "123456";
+        result = StringHelper.padBefore(original, padChar, wholeLength);
+        assertEquals(expected, result, "结果应符合预期");
+
+        // 测试正常情况
+        original = "123";
+        padChar = 'X';
+        wholeLength = 5;
+        expected = "XX123";
+        result = StringHelper.padBefore(original, padChar, wholeLength);
+        assertEquals(expected, result, "结果应符合预期");
+    }
+
+    @Test
+    void testPadAfter() {
+        // 测试正常情况
+        String original = "123";
+        char padChar = '0';
+        int wholeLength = 6;
+        String expected = "123000";
+        String result = StringHelper.padAfter(original, padChar, wholeLength);
+        assertEquals(expected, result, "结果应符合预期");
+
+        // 测试 original 长度大于 wholeLength 的情况
+        original = "123456789";
+        wholeLength = 5;
+        expected = "123456789";
+        result = StringHelper.padAfter(original, padChar, wholeLength);
+        assertEquals(expected, result, "结果应符合预期");
+
+        // 测试 original 长度等于 wholeLength 的情况
+        original = "123456";
+        wholeLength = 6;
+        expected = "123456";
+        result = StringHelper.padAfter(original, padChar, wholeLength);
+        assertEquals(expected, result, "结果应符合预期");
+
+        // 测试正常情况
+        original = "123";
+        padChar = 'Y';
+        wholeLength = 7;
+        expected = "123YYYY";
+        result = StringHelper.padAfter(original, padChar, wholeLength);
+        assertEquals(expected, result, "结果应符合预期");
     }
 }

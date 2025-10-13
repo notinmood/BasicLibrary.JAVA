@@ -93,8 +93,9 @@ public class StringHelper {
 
     /**
      * 判断字符串是否以指定字符串结尾
+     *
      * @param whole 全量字符串
-     * @param end 结尾字符串
+     * @param end   结尾字符串
      * @return 是否以指定字符串结尾
      */
     public static boolean isEndsWith(String whole, String... end) {
@@ -116,6 +117,7 @@ public class StringHelper {
 
     /**
      * 判断字符串是否以指定字符串开头
+     *
      * @param whole 全量字符串
      * @param start 开头字符串
      * @return 是否以指定字符串开头
@@ -135,5 +137,95 @@ public class StringHelper {
             }
         }
         return false;
+    }
+
+    /**
+     * 将字符串转换为整数
+     *
+     * @param value 待转换的字符串
+     * @return 返回转换后的整数
+     */
+    public static int toInt(String value) {
+        if (value == null) {
+            return 0;
+        }
+
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    /**
+     * 将字符串转换为长整数
+     *
+     * @param value 待转换的字符串
+     * @return 返回转换后的长整数
+     */
+    public static double toDouble(String value) {
+        if (value == null) {
+            return 0.0;
+        }
+
+        try {
+            return Double.parseDouble(value);
+        } catch (NumberFormatException e) {
+            return 0.0;
+        }
+    }
+
+    /**
+     * 将数字转换为字符串
+     *
+     * @param value 待转换的数字
+     * @return 转换后的字符串
+     */
+    @NotNull
+    @Contract(pure = true)
+    public static String fromNumber(double value) {
+        return String.valueOf(value);
+    }
+
+    /**
+     * 在 original 前面补 padChar，直到总长度 = wholeLength
+     * 如果 original 本身已超长，直接返回original。
+     *
+     * @param original    待补充的字符串
+     * @param padChar     补充的字符
+     * @param wholeLength 补充后的总长度
+     * @return 补充后的字符串
+     */
+    @NotNull
+    public static String padBefore(String original, char padChar, int wholeLength) {
+        return pad(original, padChar, wholeLength, true);
+    }
+
+    /**
+     * 在 original 后面补 padChar，直到总长度 = wholeLength
+     * 如果 original 本身已超长，直接返回original。
+     *
+     * @param original    待补充的字符串
+     * @param padChar     补充的字符
+     * @param wholeLength 补充后的总长度
+     * @return 补充后的字符串
+     */
+    @NotNull
+    public static String padAfter(String original, char padChar, int wholeLength) {
+        return pad(original, padChar, wholeLength, false);
+    }
+
+    @NotNull
+    private static String pad(String original, char padChar, int wholeLength, boolean isBefore) {
+        if (original == null) original = ""; // 空指针保护
+        int need = wholeLength - original.length();
+        //if (need <= 0) return original.substring(-need); // 超长截断
+        if (need <= 0) return original; // 超长, 直接返回
+
+        if (isBefore) {
+            return String.valueOf(padChar).repeat(need) + original;
+        }
+
+        return original + String.valueOf(padChar).repeat(need);
     }
 }
