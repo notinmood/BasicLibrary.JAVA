@@ -51,8 +51,7 @@ class ArrayHelperTest {
         // 测试 implode 方法的 null 列表情况
     void testImplode_NullList() {
         var actual = ArrayHelper.implode(null, ",");
-        var expected = "";
-        assertEquals(expected, actual);
+        assertNull(actual);
     }
 
     @Test

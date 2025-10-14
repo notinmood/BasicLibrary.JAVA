@@ -13,8 +13,8 @@ package com.diyipingce.data;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
-import java.lang.reflect.Array;
-import java.util.*;
+import java.util.List;
+
 
 public class ArrayHelper {
     private ArrayHelper() {
@@ -29,25 +29,18 @@ public class ArrayHelper {
      *
      * @param arr 待转换的数组
      * @param <T> 数组元素类型
-     * @return 转换后的列表(如果传入的是基本类型的数组（比如int[]），则返回的是包装类型的列表（比如List<Integer>）)
+     * @return 转换后的列表
      */
     @NotNull
-    public static <T> List<T> toList(Object[] arr) {
-        if (arr == null || arr.length == 0) {
-            return Collections.emptyList();
-        }
-
-        // noinspection all
-        return (List<T>) Arrays.asList(arr);
+    public static <T> List<T> toList(T[] arr) {
+        return ListHelper.fromArray(arr);
     }
 
     @NotNull
     @Contract(pure = true)
 
     public static <T> T[] fromList(@NotNull List<T> list, Class<T> clazz) {
-        // noinspection all
-        T[] targetArray = (T[]) Array.newInstance(clazz, list.size());
-        return list.toArray(targetArray);
+        return ListHelper.toArray(list, clazz);
     }
 
     /**
@@ -57,38 +50,8 @@ public class ArrayHelper {
      * @param delimiter 分隔符
      * @return 转换后的字符串
      */
-    @NotNull
-    public static String implode(Object[] arr, String delimiter) {
-        if (arr == null) {
-            return "";
-        }
-
-        if (!isArray(arr)) {
-            return "";
-        }
-
-        if (delimiter == null) {
-            delimiter = "";
-        }
-
-
-        int length = Array.getLength(arr);
-        if (length == 0) {
-            return "";
-        }
-
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < length; i++) {
-            sb.append(Array.get(arr, i));
-            sb.append(delimiter);
-        }
-
-
-        if (sb.isEmpty()) {
-            return "";
-        }
-
-        sb.setLength(sb.length() - delimiter.length());
-        return sb.toString();
+    public static <T> String implode(T[] arr, String delimiter) {
+        List<Object> list = toList(arr);
+        return ListHelper.implode(list, delimiter);
     }
 }

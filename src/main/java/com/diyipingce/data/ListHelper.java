@@ -13,7 +13,9 @@ package com.diyipingce.data;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
+import java.lang.reflect.Array;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class ListHelper {
@@ -55,13 +57,19 @@ public class ListHelper {
      * @return 转换后的列表
      */
     @NotNull
-    public static <T> List<T> fromArray(Object[] arr) {
-        return ArrayHelper.toList(arr);
+    public static <T> List<T> fromArray(T[] arr) {
+        if (arr == null || arr.length == 0) {
+            return Collections.emptyList();
+        }
+
+        return Arrays.asList(arr);
     }
 
     @NotNull
     @Contract(pure = true)
-    public static <T> Object[] toArray(@NotNull List<T> list, Class<T> clazz) {
-        return ArrayHelper.fromList(list, clazz);
+    public static <T> T[] toArray(@NotNull List<T> list, Class<T> clazz) {
+        // noinspection all
+        T[] targetArray = (T[]) Array.newInstance(clazz, list.size());
+        return list.toArray(targetArray);
     }
 }
