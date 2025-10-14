@@ -43,7 +43,7 @@ class ArrayHelperTest {
     @Test
         // 测试 implode 方法的空分隔符情况
     void testImplode_EmptyDelimiter() {
-        String [] arr = {"a","b","c"};
+        String[] arr = {"a", "b", "c"};
         assertEquals("abc", ArrayHelper.implode(arr, ""));
     }
 
@@ -77,19 +77,142 @@ class ArrayHelperTest {
     void testFromList() {
         List<Integer> integerList = Arrays.asList(1, 2, 3, 4, 5);
         Object[] expectedArray = integerList.toArray();
-        Object[] resultArray = ArrayHelper.fromList(integerList,Integer.class);
+        Object[] resultArray = ArrayHelper.fromList(integerList, Integer.class);
         assertArrayEquals(expectedArray, resultArray, "转换为数组失败");
 
         List<String> stringList = Arrays.asList("a", "b", "c");
         String[] expectedStringArray = stringList.toArray(new String[0]);
-        String[] resultStringArray = ArrayHelper.fromList(stringList,String.class);
+        String[] resultStringArray = ArrayHelper.fromList(stringList, String.class);
         assertArrayEquals(expectedStringArray, resultStringArray, "转换为字符串数组失败");
 
         // 测试空列表的情况
         List<Object> emptyList = List.of();
         Object[] expectedEmptyArray = emptyList.toArray();
-        Object[] resultEmptyArray = ArrayHelper.fromList(emptyList,Object.class);
+        Object[] resultEmptyArray = ArrayHelper.fromList(emptyList, Object.class);
         assertArrayEquals(expectedEmptyArray, resultEmptyArray, "转换为空数组失败");
+    }
+
+    @Test
+    void testBoxInt() {
+        int[] primitiveArray = {1, 2, 3};
+        Integer[] boxedArray = ArrayHelper.box(primitiveArray);
+        assertArrayEquals(primitiveArray, Arrays.stream(boxedArray).mapToInt(Integer::intValue).toArray());
+    }
+
+    @Test
+    void testBoxLong() {
+        long[] primitiveArray = {1L, 2L, 3L};
+        Long[] boxedArray = ArrayHelper.box(primitiveArray);
+        assertArrayEquals(primitiveArray, Arrays.stream(boxedArray).mapToLong(Long::longValue).toArray());
+    }
+
+    @Test
+    void testBoxDouble() {
+        double[] primitiveArray = {1.0, 2.0, 3.0};
+        Double[] boxedArray = ArrayHelper.box(primitiveArray);
+        assertArrayEquals(primitiveArray, Arrays.stream(boxedArray).mapToDouble(Double::doubleValue).toArray());
+    }
+
+    @Test
+    void testUnboxInt() {
+        Integer[] referenceArray = {1, 2, 3};
+        int[] primitiveArray = ArrayHelper.unbox(referenceArray);
+        assertArrayEquals(primitiveArray, Arrays.stream(referenceArray).mapToInt(Integer::intValue).toArray());
+    }
+
+    @Test
+    void testUnboxLong() {
+        Long[] referenceArray = {1L, 2L, 3L};
+        long[] primitiveArray = ArrayHelper.unbox(referenceArray);
+        assertArrayEquals(primitiveArray, Arrays.stream(referenceArray).mapToLong(Long::longValue).toArray());
+    }
+
+    @Test
+    void testUnboxDouble() {
+        Double[] referenceArray = {1.0, 2.0, 3.0};
+        double[] primitiveArray = ArrayHelper.unbox(referenceArray);
+        assertArrayEquals(primitiveArray, Arrays.stream(referenceArray).mapToDouble(Double::doubleValue).toArray());
+    }
+
+    @Test
+    void testBoxEmptyInt() {
+        int[] primitiveArray = {};
+        Integer[] boxedArray = ArrayHelper.box(primitiveArray);
+        assertArrayEquals(primitiveArray, Arrays.stream(boxedArray).mapToInt(Integer::intValue).toArray());
+    }
+
+    @Test
+    void testBoxEmptyLong() {
+        long[] primitiveArray = {};
+        Long[] boxedArray = ArrayHelper.box(primitiveArray);
+        assertArrayEquals(primitiveArray, Arrays.stream(boxedArray).mapToLong(Long::longValue).toArray());
+    }
+
+    @Test
+    void testBoxEmptyDouble() {
+        double[] primitiveArray = {};
+        Double[] boxedArray = ArrayHelper.box(primitiveArray);
+        assertArrayEquals(primitiveArray, Arrays.stream(boxedArray).mapToDouble(Double::doubleValue).toArray());
+    }
+
+    @Test
+    void testUnboxEmptyInt() {
+        Integer[] referenceArray = {};
+        int[] primitiveArray = ArrayHelper.unbox(referenceArray);
+        // noinspection all
+        assertArrayEquals(primitiveArray, Arrays.stream(referenceArray).mapToInt(Integer::intValue).toArray());
+    }
+
+    @Test
+    void testUnboxEmptyLong() {
+        Long[] referenceArray = {};
+        long[] primitiveArray = ArrayHelper.unbox(referenceArray);
+        // noinspection all
+        assertArrayEquals(primitiveArray, Arrays.stream(referenceArray).mapToLong(Long::longValue).toArray());
+    }
+
+    @Test
+    void testUnboxEmptyDouble() {
+        Double[] referenceArray = {};
+        double[] primitiveArray = ArrayHelper.unbox(referenceArray);
+        // noinspection all
+        assertArrayEquals(primitiveArray, Arrays.stream(referenceArray).mapToDouble(Double::doubleValue).toArray());
+    }
+
+    @Test
+    void testBoxNullInt() {
+        Integer[] actual= ArrayHelper.box((int[]) null);
+        assertArrayEquals(new Integer[]{}, actual);
+    }
+
+    @Test
+    void testBoxNullLong() {
+        Long[] actual= ArrayHelper.box((long[]) null);
+        assertArrayEquals(new Long[]{}, actual);
+    }
+
+    @Test
+    void testBoxNullDouble() {
+        Double[] actual= ArrayHelper.box((double[]) null);
+        assertArrayEquals(new Double[]{}, actual);
+    }
+
+    @Test
+    void testUnboxNullInt() {
+        int[] actual= ArrayHelper.unbox((Integer[]) null);
+        assertArrayEquals(new int[]{}, actual);
+    }
+
+    @Test
+    void testUnboxNullLong() {
+        long[] actual= ArrayHelper.unbox((Long[]) null);
+        assertArrayEquals(new long[]{}, actual);
+    }
+
+    @Test
+    void testUnboxNullDouble() {
+        double[] actual= ArrayHelper.unbox((Double[]) null);
+        assertArrayEquals(new double[]{}, actual);
     }
 }
 

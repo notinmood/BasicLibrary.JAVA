@@ -13,6 +13,7 @@ package com.diyipingce.data;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Arrays;
 import java.util.List;
 
 
@@ -53,5 +54,79 @@ public class ArrayHelper {
     public static <T> String implode(T[] arr, String delimiter) {
         List<Object> list = toList(arr);
         return ListHelper.implode(list, delimiter);
+    }
+
+
+    @NotNull
+    @Contract("null -> new")
+    public static Integer[] box(int[] primitiveArray) {
+        if (primitiveArray == null) {
+            return new Integer[0];
+        }
+
+        return Arrays
+                .stream(primitiveArray)   // IntStream
+                .boxed()                  // 装箱成 Stream<Integer>
+                .toArray(Integer[]::new);
+    }
+
+    @NotNull
+    public static Long[] box(long[] primitiveArray) {
+        if (primitiveArray == null) {
+            return new Long[0];
+        }
+
+        return Arrays
+                .stream(primitiveArray)   // IntStream
+                .boxed()                  // 装箱成 Stream<Long>
+                .toArray(Long[]::new);
+    }
+
+    @NotNull
+    public static Double[] box(double[] primitiveArray) {
+        if (primitiveArray == null) {
+            return new Double[0];
+        }
+
+        return Arrays
+                .stream(primitiveArray)        // IntStream
+                .boxed()                       // 装箱成 Stream<Double>
+                .toArray(Double[]::new);
+    }
+
+    @NotNull
+    public static int[] unbox(Integer[] referenceArray) {
+        if (referenceArray == null) {
+            return new int[0];
+        }
+
+        return Arrays
+                .stream(referenceArray)        // Stream<Integer>
+                .mapToInt(Integer::intValue)   // 拆箱成 IntStream
+                .toArray();
+    }
+
+    @NotNull
+    public static long[] unbox(Long[] referenceArray) {
+        if (referenceArray == null) {
+            return new long[0];
+        }
+
+        return Arrays
+                .stream(referenceArray)       // Stream<Integer>
+                .mapToLong(Long::longValue)   // 拆箱成 IntStream
+                .toArray();
+    }
+
+    @NotNull
+    public static double[] unbox(Double[] referenceArray) {
+        if (referenceArray == null) {
+            return new double[0];
+        }
+
+        return Arrays
+                .stream(referenceArray)           // Stream<Integer>
+                .mapToDouble(Double::doubleValue) // 拆箱成 IntStream
+                .toArray();
     }
 }
