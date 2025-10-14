@@ -132,50 +132,59 @@ public class ObjectHelper {
         if (clazz == byte.class) return (byte) 0;
         if (clazz == char.class) return '\u0000';
         if (clazz == short.class) return (short) 0;
-        return null; // 引用类型默认返回null
+
+        // 引用类型默认返回null
+        return null;
     }
 
-    //public static boolean isEmpty(Object obj) {
-    //    return empty(obj);
-    //}
-    //
-    //public static boolean notEmpty(Object obj) {
-    //    return !empty(obj);
-    //}
+    /**
+     * 判断给定的的对象是否为空（empty的别名）
+     *
+     * @param obj 待判断的对象
+     * @param <T> 变量类型
+     * @return true：对象为空；false：对象不为空
+     */
+    public static <T> boolean isEmpty(T obj) {
+        return empty(obj);
+    }
 
+    /**
+     * 判断给定的的对象是否为非空
+     *
+     * @param obj 待判断的对象
+     * @param <T> 变量类型
+     * @return true：对象为非空；false：对象不为非空
+     */
+    public static <T> boolean notEmpty(T obj) {
+        return !empty(obj);
+    }
+
+    /**
+     * 判断给定的的对象是否为空
+     *
+     * @param obj 待判断的对象
+     * @param <T> 变量类型
+     * @return true：对象为空；false：对象不为空
+     */
     public static <T> boolean empty(T obj) {
         // noinspection all
         if (obj == null) {
             return true;
         }
 
-        if (obj instanceof String s) {
-            return s.isEmpty();
+        if (obj instanceof String str) {
+            return str.isEmpty();
         }
 
-
-        if (obj instanceof Collection) {
-            return ((Collection<?>) obj).isEmpty();
+        if (obj instanceof Object[] arr) {
+            return arr.length == 0;
         }
-        //if (files == null || files.length == 0) {
-        //    System.out.println("当前目录下没有文件或目录");
-        //    return;
-        //}
+
+        if (obj instanceof Collection<?> col) {
+            return col.isEmpty();
+        }
 
         return false;
     }
-
-    //public static boolean empty(Object obj) {
-    //    if (obj == null) {
-    //        return true;
-    //    }
-    //
-    //    if (obj instanceof String s) {
-    //        return s.isEmpty();
-    //    }
-    //
-    //    return false;
-    //}
-
 
 }

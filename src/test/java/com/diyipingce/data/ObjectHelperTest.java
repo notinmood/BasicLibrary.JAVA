@@ -12,6 +12,9 @@ package com.diyipingce.data;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.Collection;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class ObjectHelperTest {
@@ -114,5 +117,47 @@ class ObjectHelperTest {
     @Test
     void testGetDefaultValueForReferenceType() {
         assertNull(ObjectHelper.getDefaultValue(String.class));
+    }
+
+    @Test
+    void testEmptyWithNull() {
+        assertTrue(ObjectHelper.empty(null));
+    }
+
+    @Test
+    void testEmptyWithEmptyString() {
+        assertTrue(ObjectHelper.empty(""));
+    }
+
+    @Test
+    void testEmptyWithNonEmptyString() {
+        assertFalse(ObjectHelper.empty("hello"));
+    }
+
+    @Test
+    void testEmptyWithEmptyArray() {
+        assertTrue(ObjectHelper.empty(new Object[]{}));
+    }
+
+    @Test
+    void testEmptyWithNonEmptyArray() {
+        assertFalse(ObjectHelper.empty(new Object[]{1}));
+    }
+
+    @Test
+    void testEmptyWithEmptyCollection() {
+        assertTrue(ObjectHelper.empty(new ArrayList<>()));
+    }
+
+    @Test
+    void testEmptyWithNonEmptyCollection() {
+        Collection<String> col = new ArrayList<>();
+        col.add("hello");
+        assertFalse(ObjectHelper.empty(col));
+    }
+
+    @Test
+    void testEmptyWithNonCollectionObject() {
+        assertFalse(ObjectHelper.empty(new Object()));
     }
 }
