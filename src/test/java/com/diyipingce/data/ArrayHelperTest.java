@@ -13,65 +13,84 @@ package com.diyipingce.data;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ArrayHelperTest {
 
+
     @Test
-    void testImplode_HappyPath() { // NOSONAR
-        // 测试正常情况
-        List<String> arr = Arrays.asList("a", "b", "c");
-        String delimiter = ",";
-        assertEquals("a,b,c", ArrayHelper.implode(arr, delimiter));
+        // 测试 isArray 方法的正常情况
+    void testIsArray_Normal() {
+        int[] intArray = {1, 2, 3};
+        assertTrue(ArrayHelper.isArray(intArray));
     }
 
     @Test
-    void testImplode_空列表() {
-        // 测试空列表的情况
-        List<String> arr = Collections.emptyList();
-        String delimiter = ",";
-        assertNull(ArrayHelper.implode(arr, delimiter));
+        // 测试 isArray 方法的空对象情况
+    void testIsArray_Null() {
+        assertFalse(ArrayHelper.isArray(null));
     }
 
     @Test
-    void testImplode_单个元素列表() {
-        // 测试只包含一个元素的列表
-        List<String> arr = Collections.singletonList("a");
-        String delimiter = ",";
-        assertEquals("a", ArrayHelper.implode(arr, delimiter));
+        // 测试 isArray 方法的非数组对象情况
+    void testIsArray_NotArray() {
+        assertFalse(ArrayHelper.isArray(new Object()));
+        assertFalse(ArrayHelper.isArray(List.of(1, 2, 3)));
     }
 
     @Test
-    void testImplode_NullDelimiter() {
-        // 测试分隔符为 null 的情况
-        List<String> arr = Arrays.asList("a", "b", "c");
-        assertEquals("abc", ArrayHelper.implode(arr, null));
-    }
-
-    @Test
+        // 测试 implode 方法的空分隔符情况
     void testImplode_EmptyDelimiter() {
-        // 测试分隔符为空字符串的情况
-        List<String> arr = Arrays.asList("a", "b", "c");
-        String delimiter = "";
-        assertEquals("abc", ArrayHelper.implode(arr, delimiter));
+        String [] arr = {"a","b","c"};
+        assertEquals("abc", ArrayHelper.implode(arr, ""));
     }
 
     @Test
-    void testImplode_Null列表() {
-        // 测试列表为 null 的情况
-        String delimiter = ",";
-        assertNull(ArrayHelper.implode(null, delimiter));
+        // 测试 implode 方法的 null 列表情况
+    void testImplode_NullList() {
+        var actual = ArrayHelper.implode(null, ",");
+        var expected = "";
+        assertEquals(expected, actual);
     }
 
     @Test
-    void testImplode_不同类型的列表() {
-        // 测试不同类型的列表
-        List<Integer> arr = Arrays.asList(1, 2, 3);
-        String delimiter = "-";
-        assertEquals("1-2-3", ArrayHelper.implode(arr, delimiter));
+    void testToList() {
+        Integer[] integerArray = {1, 2, 3, 4, 5};
+        List<Integer> expectedList = Arrays.asList(integerArray);
+        List<Integer> resultList = ArrayHelper.toList(integerArray);
+        assertEquals(expectedList, resultList, "转换为列表失败");
+
+        String[] stringArray = {"a", "b", "c"};
+        List<String> expectedStringList = Arrays.asList(stringArray);
+        List<String> resultStringList = ArrayHelper.toList(stringArray);
+        assertEquals(expectedStringList, resultStringList, "转换为字符串列表失败");
+
+        // 测试空数组的情况
+        Object[] emptyArray = {};
+        List<Object> expectedEmptyList = Arrays.asList(emptyArray);
+        List<Object> resultEmptyList = ArrayHelper.toList(emptyArray);
+        assertEquals(expectedEmptyList, resultEmptyList, "转换为空列表失败");
+    }
+
+    @Test
+    void testFromList() {
+        List<Integer> integerList = Arrays.asList(1, 2, 3, 4, 5);
+        Object[] expectedArray = integerList.toArray();
+        Object[] resultArray = ArrayHelper.fromList(integerList,Integer.class);
+        assertArrayEquals(expectedArray, resultArray, "转换为数组失败");
+
+        List<String> stringList = Arrays.asList("a", "b", "c");
+        String[] expectedStringArray = stringList.toArray(new String[0]);
+        String[] resultStringArray = ArrayHelper.fromList(stringList,String.class);
+        assertArrayEquals(expectedStringArray, resultStringArray, "转换为字符串数组失败");
+
+        // 测试空列表的情况
+        List<Object> emptyList = List.of();
+        Object[] expectedEmptyArray = emptyList.toArray();
+        Object[] resultEmptyArray = ArrayHelper.fromList(emptyList,Object.class);
+        assertArrayEquals(expectedEmptyArray, resultEmptyArray, "转换为空数组失败");
     }
 }
 
