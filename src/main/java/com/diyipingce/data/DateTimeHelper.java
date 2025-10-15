@@ -48,6 +48,10 @@ public class DateTimeHelper {
      */
     @NotNull
     public static String getString(String format) {
+        if (format == null || format.isEmpty()) {
+            format = DATE_TIME_FMT_STR;
+        }
+
         LocalDateTime ldt = LocalDateTime.now();
         return getString(ldt, format);
     }
@@ -60,7 +64,14 @@ public class DateTimeHelper {
      * @return 指定日期时间的字符串
      */
     @NotNull
-    public static String getString(@NotNull LocalDate ld, @NotNull String format) {
+    public static String getString(LocalDate ld, String format) {
+        if (ld == null) {
+            ld = LocalDate.now();
+        }
+        if (format == null || format.isEmpty()) {
+            format = DATE_TIME_FMT_STR;
+        }
+
         LocalDateTime ldt = ld.atStartOfDay();      // 时间补上00:00:00，变成类似2025-10-13T00:00:00
         return getString(ldt, format);
     }
@@ -73,7 +84,11 @@ public class DateTimeHelper {
      * @return 指定日期时间的字符串
      */
     @NotNull
-    public static String getString(@NotNull LocalDateTime ldt, String format) {
+    public static String getString(LocalDateTime ldt, String format) {
+        if (ldt == null) {
+            ldt = LocalDateTime.now();
+        }
+
         if (format == null || format.isEmpty()) {
             format = DATE_TIME_FMT_STR;
         }

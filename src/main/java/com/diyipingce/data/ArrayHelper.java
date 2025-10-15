@@ -39,7 +39,6 @@ public class ArrayHelper {
 
     @NotNull
     @Contract(pure = true)
-
     public static <T> T[] fromList(@NotNull List<T> list, Class<T> clazz) {
         return ListHelper.toArray(list, clazz);
     }
