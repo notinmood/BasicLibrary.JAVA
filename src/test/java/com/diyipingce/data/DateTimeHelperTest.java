@@ -41,7 +41,7 @@ class DateTimeHelperTest {
     }
 
     @Test
-    void testGetString() {
+    void testGetStringUseParsing() {
         // 调用方法
         String result = DateTimeHelper.getString();
 
@@ -59,7 +59,7 @@ class DateTimeHelperTest {
     }
 
     @Test
-    void testGetStringWithFormat_yyyyMMdd() {
+    void testGetStringUsePattern() {
         // 全格式
         String format = "yyyy-MM-dd HH:mm:ss";
         String regEx = "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}";
@@ -127,27 +127,6 @@ class DateTimeHelperTest {
         String result = DateTimeHelper.getString(mockLdt, "");
         assertEquals("2025-10-13 14:30:45", result);
     }
-
-    //@Test
-    //void getString_空日期_抛出异常() {
-    //    assertThrows(NullPointerException.class, () -> {
-    //        DateTimeHelper.getString(null, DateTimeHelper.DATE_TIME_FMT_STR);
-    //    });
-    //}
-
-    //@Test
-    //void getString_空时间_抛出异常() {
-    //    assertThrows(IllegalArgumentException.class, () -> {
-    //        DateTimeHelper.getString(LocalDate.now(), null);
-    //    });
-    //}
-
-    //@Test
-    //void getString_空日期和时间_抛出异常() {
-    //    assertThrows(NullPointerException.class, () -> {
-    //        DateTimeHelper.getString(null, null);
-    //    });
-    //}
 
     @Test
     void getString_年份格式_yy_返回两位数年份() {

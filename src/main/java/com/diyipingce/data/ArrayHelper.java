@@ -21,6 +21,12 @@ public class ArrayHelper {
     private ArrayHelper() {
     }
 
+    /**
+     * 判断对象是否为数组
+     *
+     * @param obj 待判断的对象
+     * @return true: 是数组，false: 不是数组
+     */
     public static boolean isArray(Object obj) {
         return obj != null && obj.getClass().isArray();
     }
