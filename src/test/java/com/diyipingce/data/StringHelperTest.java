@@ -316,4 +316,49 @@ class StringHelperTest {
         result = StringHelper.padAfter(original, padChar, wholeLength);
         assertEquals(expected, result, "结果应符合预期");
     }
+
+    @Test
+    void testIsContains_singleSubstring() {
+        assertTrue(StringHelper.isContains("Hello, world!", "world"));
+        assertFalse(StringHelper.isContains("Hello, world!", "Java"));
+    }
+
+    @Test
+    void testIsContains_multipleSubstrings() {
+        assertTrue(StringHelper.isContains("Hello, world!", "Hello", "world"));
+        assertTrue(StringHelper.isContains("Hello, world!", "world", "Java"));
+        assertFalse(StringHelper.isContains("Hello, world!", "Java", "C++"));
+    }
+
+    @Test
+    void testIsContains_emptyContent() {
+        assertFalse(StringHelper.isContains("", "Hello"));
+        assertFalse(StringHelper.isContains("", "Hello", "world"));
+    }
+
+    @Test
+    void testIsContains_emptySubstrings() {
+        assertTrue(StringHelper.isContains("Hello, world!", ""));
+        assertTrue(StringHelper.isContains("Hello, world!", "", ""));
+    }
+
+    @Test
+    void testIsContains_nullContent() {
+        // noinspection all
+        assertFalse(StringHelper.isContains(null, "Hello"));
+        // noinspection all
+        assertFalse(StringHelper.isContains(null, "Hello", "world"));
+    }
+
+    @Test
+    void testIsContains_nullSubstrings() {
+        // noinspection all
+        assertFalse(StringHelper.isContains("Hello, world!", (String[]) null));
+    }
+
+    @Test
+    void testIsContains_caseSensitive() {
+        assertFalse(StringHelper.isContains("Hello, world!", "WORLD"));
+        assertTrue(StringHelper.isContains("Hello, world!", "world"));
+    }
 }

@@ -13,16 +13,16 @@ public class StringHelper {
     /**
      * 反转字符串
      *
-     * @param original 待反转的字符串
+     * @param content 待反转的字符串
      * @return 反转后的字符串
      */
-    public static String reverseString(String original) {
-        if (original == null) {
+    public static String reverseString(String content) {
+        if (content == null) {
             return null;
         }
         StringBuilder sb = new StringBuilder();
-        for (int i = original.length() - 1; i >= 0; i--) {
-            sb.append(original.charAt(i));
+        for (int i = content.length() - 1; i >= 0; i--) {
+            sb.append(content.charAt(i));
         }
         return sb.toString();
     }
@@ -49,31 +49,31 @@ public class StringHelper {
     /**
      * 分割字符串为数组
      *
-     * @param original  待分割的字符串
+     * @param content   待分割的字符串
      * @param delimiter 分隔符
      * @return 分割后的数组
      */
     @NotNull
     @Contract(value = "null, _ -> new; !null, null -> new", pure = true)
-    public static String[] explode(String original, String delimiter) {
-        if (original == null) {
+    public static String[] explode(String content, String delimiter) {
+        if (content == null) {
             return new String[0];
         }
         if (delimiter == null) {
-            return new String[]{original};
+            return new String[]{content};
         }
-        return original.split(delimiter);
+        return content.split(delimiter);
     }
 
     /**
      * 将字符串的第一个字母转为小写
      *
-     * @param value 待处理的字符串
+     * @param content 待处理的字符串
      * @return 返回首字母小写的字符串
      */
-    public static String lowerCaseFirstLetter(String value) {
-        if (value == null || value.isEmpty()) return value;
-        char[] val = value.toCharArray();
+    public static String lowerCaseFirstLetter(String content) {
+        if (content == null || content.isEmpty()) return content;
+        char[] val = content.toCharArray();
         val[0] = Character.toLowerCase(val[0]);
         return new String(val);
     }
@@ -81,12 +81,12 @@ public class StringHelper {
     /**
      * 将字符串的第一个字母转为大写
      *
-     * @param value 待处理的字符串
+     * @param content 待处理的字符串
      * @return 返回首字母大写的字符串
      */
-    public static String upperCaseFirstLetter(String value) {
-        if (value == null || value.isEmpty()) return value;
-        char[] val = value.toCharArray();
+    public static String upperCaseFirstLetter(String content) {
+        if (content == null || content.isEmpty()) return content;
+        char[] val = content.toCharArray();
         val[0] = Character.toUpperCase(val[0]);
         return new String(val);
     }
@@ -94,21 +94,21 @@ public class StringHelper {
     /**
      * 判断字符串是否以指定字符串结尾
      *
-     * @param whole 全量字符串
-     * @param end   结尾字符串
+     * @param content 全量字符串
+     * @param ends    结尾字符串
      * @return 是否以指定字符串结尾
      */
-    public static boolean isEndsWith(String whole, String... end) {
-        if (whole == null || end == null) {
+    public static boolean isEndsWith(String content, String... ends) {
+        if (content == null || ends == null) {
             return false;
         }
 
-        if (end.length == 0) {
+        if (ends.length == 0) {
             return true;
         }
 
-        for (String s : end) {
-            if (whole.endsWith(s)) {
+        for (String end : ends) {
+            if (content.endsWith(end)) {
                 return true;
             }
         }
@@ -118,25 +118,56 @@ public class StringHelper {
     /**
      * 判断字符串是否以指定字符串开头
      *
-     * @param whole 全量字符串
-     * @param start 开头字符串
+     * @param content 全量字符串
+     * @param starts  开头字符串
      * @return 是否以指定字符串开头
      */
-    public static boolean isStartsWith(String whole, String... start) {
-        if (whole == null || start == null) {
+    public static boolean isStartsWith(String content, String... starts) {
+        if (content == null || starts == null) {
             return false;
         }
 
-        if (start.length == 0) {
+        if (starts.length == 0) {
             return true;
         }
 
-        for (String s : start) {
-            if (whole.startsWith(s)) {
+        for (String start : starts) {
+            if (content.startsWith(start)) {
                 return true;
             }
         }
         return false;
+    }
+
+    /**
+     * 判断字符串是否包含指定字符串
+     *
+     * @param content 待判断的字符串
+     * @param subs    指定字符串
+     * @return 是否包含指定字符串
+     */
+    public static boolean isContains(String content, String... subs) {
+        if (content == null || subs == null) {
+            return false;
+        }
+        for (String sub : subs) {
+            if (content.contains(sub)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * 判断字符串是否包含指定字符串(isContains的别名)
+     *
+     * @param content 待判断的字符串
+     * @param subs    指定字符串
+     * @return 是否包含指定字符串
+     */
+    public static boolean contains(String content, String... subs) {
+        return isContains(content, subs);
     }
 
     /**
@@ -188,44 +219,47 @@ public class StringHelper {
     }
 
     /**
-     * 在 original 前面补 padChar，直到总长度 = wholeLength
-     * 如果 original 本身已超长，直接返回original。
+     * 在 content 前面补 padChar，直到总长度 = wholeLength
+     * 如果 content 本身已超长，直接返回original。
      *
-     * @param original    待补充的字符串
+     * @param content     待补充的字符串
      * @param padChar     补充的字符
      * @param wholeLength 补充后的总长度
      * @return 补充后的字符串
      */
     @NotNull
-    public static String padBefore(String original, char padChar, int wholeLength) {
-        return pad(original, padChar, wholeLength, true);
+    public static String padBefore(String content, char padChar, int wholeLength) {
+        return pad(content, padChar, wholeLength, true);
     }
 
     /**
-     * 在 original 后面补 padChar，直到总长度 = wholeLength
-     * 如果 original 本身已超长，直接返回original。
+     * 在 content 后面补 padChar，直到总长度 = wholeLength
+     * 如果 content 本身已超长，直接返回original。
      *
-     * @param original    待补充的字符串
+     * @param content     待补充的字符串
      * @param padChar     补充的字符
      * @param wholeLength 补充后的总长度
      * @return 补充后的字符串
      */
     @NotNull
-    public static String padAfter(String original, char padChar, int wholeLength) {
-        return pad(original, padChar, wholeLength, false);
+    public static String padAfter(String content, char padChar, int wholeLength) {
+        return pad(content, padChar, wholeLength, false);
     }
 
     @NotNull
-    private static String pad(String original, char padChar, int wholeLength, boolean isBefore) {
-        if (original == null) original = ""; // 空指针保护
-        int need = wholeLength - original.length();
-        //if (need <= 0) return original.substring(-need); // 超长截断
-        if (need <= 0) return original; // 超长, 直接返回
+    private static String pad(String content, char padChar, int wholeLength, boolean isBefore) {
+        if (content == null) content = ""; // 空指针保护
+        int need = wholeLength - content.length();
+
+        //if (need <= 0) return content.substring(-need); // 超长截断
+        if (need <= 0) return content; // 超长, 直接返回
 
         if (isBefore) {
-            return String.valueOf(padChar).repeat(need) + original;
+            return String.valueOf(padChar).repeat(need) + content;
         }
 
-        return original + String.valueOf(padChar).repeat(need);
+        return content + String.valueOf(padChar).repeat(need);
     }
+
+
 }
