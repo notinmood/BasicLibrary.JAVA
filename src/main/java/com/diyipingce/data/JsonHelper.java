@@ -12,6 +12,9 @@ package com.diyipingce.data;
 
 import com.alibaba.fastjson2.JSON;
 
+/**
+ * JSON工具类
+ */
 public class JsonHelper {
     private JsonHelper() {
     }
