@@ -11,13 +11,40 @@
 package com.diyipingce.data;
 
 import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Set;
 
 public class ObjectHelper {
+    /**
+     * 所有基本类型的包装类（共8个）
+     */
+    public static final Set<Class<?>> AllWrapperTypes = Set.of(
+            Byte.class,
+            Short.class,
+            Integer.class,
+            Long.class,
+            Float.class,
+            Double.class,
+            Boolean.class,
+            Character.class
+    );
+
+    /**
+     * 所有基本类型(共8个)
+     */
+    public static final Set<Class<?>> AllPrimitiveTypes = Set.of(
+            byte.class,
+            short.class,
+            int.class,
+            long.class,
+            float.class,
+            double.class,
+            boolean.class,
+            char.class
+    );
+
     private ObjectHelper() {
     }
 
@@ -27,7 +54,6 @@ public class ObjectHelper {
     // ---------------------------------------------------------------------------
     // |:DESCRIPTION:| JAVA中有8个基本类型（byte short int long float double char boolean；不包括String）
     // +--------------------------------------------------------------------------
-
 
     /**
      * 判断变量是否为基本类型
@@ -216,16 +242,21 @@ public class ObjectHelper {
             return false;
         }
 
-        return obj instanceof Integer || obj instanceof Long || obj instanceof Double || obj instanceof Float || obj instanceof Boolean || obj instanceof Byte || obj instanceof Character || obj instanceof Short;
+        return obj instanceof Integer
+                || obj instanceof Long
+                || obj instanceof Double
+                || obj instanceof Float
+                || obj instanceof Boolean
+                || obj instanceof Byte
+                || obj instanceof Character
+                || obj instanceof Short;
     }
 
     /**
      * 检查对象是否是基本类型的包装类实例
      */
     public static boolean isWrapperType(Class<?> clazz) {
-        Set<Class<?>> allWrappers = Set.of(Byte.class, Short.class, Integer.class, Long.class, Float.class, Double.class, Boolean.class, Character.class);
-
-        return clazz != null && allWrappers.contains(clazz);
+        return clazz != null && AllWrapperTypes.contains(clazz);
     }
 
     /**
