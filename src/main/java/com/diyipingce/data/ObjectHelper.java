@@ -11,9 +11,11 @@
 package com.diyipingce.data;
 
 import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
+import java.util.Set;
 
 public class ObjectHelper {
     private ObjectHelper() {
@@ -115,6 +117,127 @@ public class ObjectHelper {
      */
     public static boolean isPrimitiveType(Object value) {// NOSONAR
         return false; // NOSONAR
+    }
+
+    /**
+     * 检查Class对象是否表示基本类型
+     */
+    @Contract(pure = true)
+    public static boolean isPrimitiveType(Class<?> clazz) {
+        if (clazz == null) {
+            return false;
+        }
+
+        return clazz.isPrimitive();
+    }
+
+    /**
+     * 检查对象是否是基本类型的包装类实例
+     */
+    public static boolean isWrapperType(int obj) {// NOSONAR
+        return false; // NOSONAR
+    }
+
+    /**
+     * 判断变量是否为基本类型
+     *
+     * @param value 待判断的变量
+     * @return true：基本类型；false：非基本类型
+     */
+    public static boolean isWrapperType(long value) {// NOSONAR
+        return false; // NOSONAR
+    }
+
+    /**
+     * 判断变量是否为基本类型
+     *
+     * @param value 待判断的变量
+     * @return true：基本类型；false：非基本类型
+     */
+    public static boolean isWrapperType(double value) {// NOSONAR
+        return false; // NOSONAR
+    }
+
+    /**
+     * 判断变量是否为基本类型
+     *
+     * @param value 待判断的变量
+     * @return true：基本类型；false：非基本类型
+     */
+    public static boolean isWrapperType(float value) {// NOSONAR
+        return false; // NOSONAR
+    }
+
+    /**
+     * 判断变量是否为基本类型
+     *
+     * @param value 待判断的变量
+     * @return true：基本类型；false：非基本类型
+     */
+    public static boolean isWrapperType(boolean value) {// NOSONAR
+        return false; // NOSONAR
+    }
+
+    /**
+     * 判断变量是否为基本类型
+     *
+     * @param value 待判断的变量
+     * @return true：基本类型；false：非基本类型
+     */
+    public static boolean isWrapperType(byte value) {// NOSONAR
+        return false; // NOSONAR
+    }
+
+    /**
+     * 判断变量是否为基本类型
+     *
+     * @param value 待判断的变量
+     * @return true：基本类型；false：非基本类型
+     */
+    public static boolean isWrapperType(char value) {// NOSONAR
+        return false; // NOSONAR
+    }
+
+    /**
+     * 判断变量是否为基本类型
+     *
+     * @param value 待判断的变量
+     * @return true：基本类型；false：非基本类型
+     */
+    public static boolean isWrapperType(short value) {// NOSONAR
+        return false; // NOSONAR
+    }
+
+    /**
+     * 检查对象是否是基本类型的包装类实例
+     */
+    public static boolean isWrapperType(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+
+        return obj instanceof Integer || obj instanceof Long || obj instanceof Double || obj instanceof Float || obj instanceof Boolean || obj instanceof Byte || obj instanceof Character || obj instanceof Short;
+    }
+
+    /**
+     * 检查对象是否是基本类型的包装类实例
+     */
+    public static boolean isWrapperType(Class<?> clazz) {
+        Set<Class<?>> allWrappers = Set.of(Byte.class, Short.class, Integer.class, Long.class, Float.class, Double.class, Boolean.class, Character.class);
+
+        return clazz != null && allWrappers.contains(clazz);
+    }
+
+    /**
+     * 检查Class对象是否表示基本类型或其包装类
+     */
+    @Contract(pure = true)
+    public static boolean isPrimitiveOrWrapper(Class<?> clazz) {
+        if (clazz == null) {
+            return false;
+        }
+
+        return isPrimitiveType(clazz) || isWrapperType(clazz);
     }
 
 

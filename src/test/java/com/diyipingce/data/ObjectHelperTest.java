@@ -74,6 +74,129 @@ class ObjectHelperTest {
         assertFalse(ObjectHelper.isPrimitiveType("Hello"));
     }
 
+    // 测试 isPrimitiveType 方法
+    @Test
+    void testIsPrimitiveType() {
+        assertTrue(ObjectHelper.isPrimitiveType(int.class));
+        assertTrue(ObjectHelper.isPrimitiveType(long.class));
+        assertTrue(ObjectHelper.isPrimitiveType(double.class));
+        assertTrue(ObjectHelper.isPrimitiveType(float.class));
+        assertTrue(ObjectHelper.isPrimitiveType(boolean.class));
+        assertTrue(ObjectHelper.isPrimitiveType(byte.class));
+        assertTrue(ObjectHelper.isPrimitiveType(char.class));
+        assertTrue(ObjectHelper.isPrimitiveType(short.class));
+
+        assertFalse(ObjectHelper.isPrimitiveType(Integer.class));
+        assertFalse(ObjectHelper.isPrimitiveType(Long.class));
+        assertFalse(ObjectHelper.isPrimitiveType(Double.class));
+        assertFalse(ObjectHelper.isPrimitiveType(Float.class));
+        assertFalse(ObjectHelper.isPrimitiveType(Boolean.class));
+        assertFalse(ObjectHelper.isPrimitiveType(Byte.class));
+        assertFalse(ObjectHelper.isPrimitiveType(Character.class));
+        assertFalse(ObjectHelper.isPrimitiveType(Short.class));
+        assertFalse(ObjectHelper.isPrimitiveType(String.class));
+    }
+
+    // 测试 isWrapperType 方法
+    @Test
+    void testIsWrapperType() {
+        assertTrue(ObjectHelper.isWrapperType((Integer) 0));
+        assertTrue(ObjectHelper.isWrapperType((Long) 0L));
+        assertTrue(ObjectHelper.isWrapperType((Double) 0.0));
+        assertTrue(ObjectHelper.isWrapperType((Float) 0.0f));
+        assertTrue(ObjectHelper.isWrapperType(Boolean.FALSE));
+        assertTrue(ObjectHelper.isWrapperType((Byte) (byte) 0));
+        assertTrue(ObjectHelper.isWrapperType((Character) 'a'));
+        assertTrue(ObjectHelper.isWrapperType((Short) (short) 0));
+
+        assertFalse(ObjectHelper.isWrapperType(null));
+
+        assertFalse(ObjectHelper.isWrapperType(0));
+        assertFalse(ObjectHelper.isWrapperType(0L));
+        assertFalse(ObjectHelper.isWrapperType(0.0));
+        assertFalse(ObjectHelper.isWrapperType(0.0f));
+        assertFalse(ObjectHelper.isWrapperType(false));
+        assertFalse(ObjectHelper.isWrapperType((byte) 0));
+        assertFalse(ObjectHelper.isWrapperType('a'));
+        assertFalse(ObjectHelper.isWrapperType((short) 0));
+        assertFalse(ObjectHelper.isWrapperType("string"));
+    }
+
+    @Test
+    void testIsWrapperTypeWithByte() {
+        assertTrue(ObjectHelper.isWrapperType(Byte.class));
+    }
+
+    @Test
+    void testIsWrapperTypeWithShort() {
+        assertTrue(ObjectHelper.isWrapperType(Short.class));
+    }
+
+    @Test
+    void testIsWrapperTypeWithInteger() {
+        assertTrue(ObjectHelper.isWrapperType(Integer.class));
+    }
+
+    @Test
+    void testIsWrapperTypeWithLong() {
+        assertTrue(ObjectHelper.isWrapperType(Long.class));
+    }
+
+    @Test
+    void testIsWrapperTypeWithFloat() {
+        assertTrue(ObjectHelper.isWrapperType(Float.class));
+    }
+
+    @Test
+    void testIsWrapperTypeWithDouble() {
+        assertTrue(ObjectHelper.isWrapperType(Double.class));
+    }
+
+    @Test
+    void testIsWrapperTypeWithBoolean() {
+        assertTrue(ObjectHelper.isWrapperType(Boolean.class));
+    }
+
+    @Test
+    void testIsWrapperTypeWithCharacter() {
+        assertTrue(ObjectHelper.isWrapperType(Character.class));
+    }
+
+    @Test
+    void testIsWrapperTypeWithNonWrapper() {
+        assertFalse(ObjectHelper.isWrapperType(String.class));
+    }
+
+    @Test
+    void testIsWrapperTypeWithNull() {
+        assertFalse(ObjectHelper.isWrapperType(null));
+    }
+
+    // 测试 isPrimitiveOrWrapper 方法
+    @Test
+    void testIsPrimitiveOrWrapper() {
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(int.class));
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(long.class));
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(double.class));
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(float.class));
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(boolean.class));
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(byte.class));
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(char.class));
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(short.class));
+
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(Integer.class));
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(Long.class));
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(Double.class));
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(Float.class));
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(Boolean.class));
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(Byte.class));
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(Character.class));
+        assertTrue(ObjectHelper.isPrimitiveOrWrapper(Short.class));
+
+        assertFalse(ObjectHelper.isPrimitiveOrWrapper(String.class));
+        assertFalse(ObjectHelper.isPrimitiveOrWrapper(Object.class));
+    }
+
     @Test
     void testGetDefaultValueForInt() {
         assertEquals(0, ObjectHelper.getDefaultValue(int.class));
