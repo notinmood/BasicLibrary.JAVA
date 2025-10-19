@@ -272,6 +272,26 @@ public class ObjectHelper {
     }
 
 
+    ///**
+    // * 获取各类型对应的默认值
+    // */
+    //@Nullable
+    //@Contract(pure = true)
+    //public static <T> T getDefaultValue(Class<T> clazz) {
+    //
+    //    if (clazz == int.class) return clazz.cast(0);
+    //    if (clazz == long.class) return clazz.cast(0L);
+    //    if (clazz == double.class) return clazz.cast(0.0);
+    //    if (clazz == float.class) return clazz.cast(0.0f);
+    //    if (clazz == boolean.class) return clazz.cast(false);
+    //    if (clazz == byte.class) return clazz.cast((byte) 0);
+    //    if (clazz == char.class) return clazz.cast('\u0000');
+    //    if (clazz == short.class) return clazz.cast((short) 0);
+    //
+    //    // 引用类型默认返回null
+    //    return null;
+    //}
+
     /**
      * 获取各类型对应的默认值
      */
@@ -297,7 +317,7 @@ public class ObjectHelper {
      * @param obj 待判断的对象
      * @return true：对象为空；false：对象不为空
      */
-    public static  boolean isEmpty(Object obj) {
+    public static boolean isEmpty(Object obj) {
         return empty(obj);
     }
 
@@ -307,7 +327,7 @@ public class ObjectHelper {
      * @param obj 待判断的对象
      * @return true：对象为非空；false：对象不为非空
      */
-    public static  boolean isNotEmpty(Object obj) {
+    public static boolean isNotEmpty(Object obj) {
         return !empty(obj);
     }
 

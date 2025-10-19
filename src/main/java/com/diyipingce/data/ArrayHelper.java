@@ -13,6 +13,7 @@ package com.diyipingce.data;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
+import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.List;
 
@@ -134,4 +135,40 @@ public class ArrayHelper {
                 .mapToDouble(Double::doubleValue) // 拆箱成 IntStream
                 .toArray();
     }
+
+    /**
+     * 获取数组指定索引处的值，如果索引越界，则返回默认值
+     *
+     * @param arr          数组
+     * @param index        索引
+     * @param <T>          数组元素类型
+     * @param defaultValue 默认值
+     * @return 数组指定索引处的值，如果索引越界，则返回默认值
+     */
+    public static <T> T get(T[] arr, int index, T defaultValue) {
+        if (arr == null || index < 0 || index >= arr.length) {
+            return defaultValue;
+        }
+
+        return arr[index];
+    }
+
+    /**
+     * 获取数组指定索引处的值，如果索引越界，则返回默认值
+     *
+     * @param arr   数组
+     * @param index 索引
+     * @param <T>   数组元素类型
+     * @return 数组指定索引处的值，如果索引越界，则返回默认值
+     */
+    public static <T> T get(T[] arr, int index) {
+        if (arr == null) {
+            return null;
+        }
+
+        // noinspection all //调用的时候，开发人员会自己保证类型正确
+        var defaultValue = (T) ObjectHelper.getDefaultValue(arr.getClass().getComponentType());
+        return get(arr, index, defaultValue);
+    }
+
 }

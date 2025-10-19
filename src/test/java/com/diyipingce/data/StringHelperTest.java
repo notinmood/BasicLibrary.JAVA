@@ -12,6 +12,9 @@ package com.diyipingce.data;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class StringHelperTest {
@@ -378,5 +381,61 @@ class StringHelperTest {
         assertTrue(StringHelper.isEmpty(""));
         assertFalse(StringHelper.isEmpty(" "));
         assertFalse(StringHelper.isEmpty("Hello, world!"));
+    }
+
+    @Test
+    void testFormatWithMultiplePlaceholders() {
+        String contentWithPlaceholder = "I like this {?}, do you known {?}";
+        String[] realValueList = {"qingdao", "beijing"};
+        String result = StringHelper.format(contentWithPlaceholder, realValueList);
+        assertEquals("I like this qingdao, do you known beijing", result);
+    }
+
+    @Test
+    void testFormatWithSinglePlaceholder() {
+        String contentWithPlaceholder = "I live in {?}";
+        String[] realValueList = {"Shanghai"};
+        String result = StringHelper.format(contentWithPlaceholder, realValueList);
+        assertEquals("I live in Shanghai", result);
+    }
+
+    @Test
+    void testFormatWithNoPlaceholders() {
+        String contentWithPlaceholder = "I love coding";
+        String[] realValueList = {};
+        String result = StringHelper.format(contentWithPlaceholder, realValueList);
+        assertEquals("I love coding", result);
+    }
+
+    @Test
+    void testFormatWithListInput() {
+        String contentWithPlaceholder = "I like this {?}, do you known {?}";
+        List<String> realValueList = Arrays.asList("qingdao", "beijing");
+        String result = StringHelper.format(contentWithPlaceholder, realValueList);
+        assertEquals("I like this qingdao, do you known beijing", result);
+    }
+
+    @Test
+    void testFormatWithListInputAndSingleValue() {
+        String contentWithPlaceholder = "I live in {?}";
+        List<String> realValueList = List.of("Shanghai");
+        String result = StringHelper.format(contentWithPlaceholder, realValueList);
+        assertEquals("I live in Shanghai", result);
+    }
+
+    @Test
+    void testFormatWithTooFewValues() {
+        String contentWithPlaceholder = "I like this {?}, do you known {?}";
+        String[] realValueList = {"qingdao"};
+        String result = StringHelper.format(contentWithPlaceholder, realValueList);
+        assertEquals("I like this qingdao, do you known ", result);
+    }
+
+    @Test
+    void testFormatWithTooManyValues() {
+        String contentWithPlaceholder = "I live in {?}";
+        String[] realValueList = {"Shanghai", "Beijing"};
+        String result = StringHelper.format(contentWithPlaceholder, realValueList);
+        assertEquals("I live in Shanghai", result);
     }
 }

@@ -265,6 +265,7 @@ public class StringHelper {
 
     /**
      * 判断字符串是否为空(null)或空白字符串
+     *
      * @param str 待判断的字符串
      * @return 是否为空或空白字符串
      */
@@ -278,6 +279,7 @@ public class StringHelper {
 
     /**
      * 判断字符串是否为空(null)或空白字符串(空格、制表符、换行符等)
+     *
      * @param str 待判断的字符串
      * @return true: 为空或空白字符串; false: 非空白字符串
      */
@@ -293,27 +295,20 @@ public class StringHelper {
      * 对带有占位符的字符串信息，进行格式化填充，形成完整的字符串。
      * 现在推荐直接使用 Java 系统自带的格式化方式,例如:"k的值为%s；v的值为%s"
      *
-     * @param stringData    带有占位符的字符串信息（占位符用{?}表示），例如 "I like this {?},do you known {?}"
-     * @param realValueList 待填入的真实信息，用字符串数组表示，例如 ["qingdao","beijing"];
+     * @param contentWithPlaceholder 带有占位符的字符串信息（占位符用{?}表示），例如 "I like this {?},do you known {?}"
+     * @param realValueList          待填入的真实信息，用字符串数组表示，例如 ["qingdao","beijing"];
      * @return 格式化后的字符串
      */
-    public static String format(String stringData, String... realValueList) {
+    public static String format(String contentWithPlaceholder, String... realValueList) {
         String needle = "{?}";
-        int p = stringData.indexOf(needle);
+        int p = contentWithPlaceholder.indexOf(needle);
         int i = 0;
 
-        if (realValueList.length == 1) {
-            String firstElement = realValueList[0];
-            if (firstElement.contains(",")) {
-                // 假设逗号分隔的字符串表示是合法的，并且我们直接将其分割成字符串数组
-                realValueList = firstElement.split(",");
-            }
-        }
-
-        StringBuilder sb = new StringBuilder(stringData);
+        StringBuilder sb = new StringBuilder(contentWithPlaceholder);
         while (p != -1) {
             // 替换占位符
-            sb.replace(p, p + needle.length(), realValueList[i++]);
+            String realValue = ArrayHelper.get(realValueList, i++, "");
+            sb.replace(p, p + needle.length(), realValue);
             // 查找下一个占位符的位置
             p = sb.indexOf(needle, p + 1);
         }

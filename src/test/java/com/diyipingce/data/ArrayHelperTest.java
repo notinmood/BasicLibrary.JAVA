@@ -181,38 +181,77 @@ class ArrayHelperTest {
 
     @Test
     void testBoxNullInt() {
-        Integer[] actual= ArrayHelper.box((int[]) null);
+        Integer[] actual = ArrayHelper.box((int[]) null);
         assertArrayEquals(new Integer[]{}, actual);
     }
 
     @Test
     void testBoxNullLong() {
-        Long[] actual= ArrayHelper.box((long[]) null);
+        Long[] actual = ArrayHelper.box((long[]) null);
         assertArrayEquals(new Long[]{}, actual);
     }
 
     @Test
     void testBoxNullDouble() {
-        Double[] actual= ArrayHelper.box((double[]) null);
+        Double[] actual = ArrayHelper.box((double[]) null);
         assertArrayEquals(new Double[]{}, actual);
     }
 
     @Test
     void testUnboxNullInt() {
-        int[] actual= ArrayHelper.unbox((Integer[]) null);
+        int[] actual = ArrayHelper.unbox((Integer[]) null);
         assertArrayEquals(new int[]{}, actual);
     }
 
     @Test
     void testUnboxNullLong() {
-        long[] actual= ArrayHelper.unbox((Long[]) null);
+        long[] actual = ArrayHelper.unbox((Long[]) null);
         assertArrayEquals(new long[]{}, actual);
     }
 
     @Test
     void testUnboxNullDouble() {
-        double[] actual= ArrayHelper.unbox((Double[]) null);
+        double[] actual = ArrayHelper.unbox((Double[]) null);
         assertArrayEquals(new double[]{}, actual);
+    }
+
+    @Test
+    void testGetWithDefaultValue() {
+        // 测试用例：正常情况
+        String[] arr1 = {"apple", "banana", "cherry"};
+        assertEquals("banana", ArrayHelper.get(arr1, 1, "default"));
+
+        // 测试用例：索引小于0
+        assertEquals("default", ArrayHelper.get(arr1, -1, "default"));
+
+        // 测试用例：索引大于数组长度
+        assertEquals("default", ArrayHelper.get(arr1, 3, "default"));
+
+        // 测试用例：数组为null
+        // noinspection all
+        assertNull(ArrayHelper.get((String[]) null, 0, null));
+
+        // 测试用例：数组为null，且defaultValue不为null
+        assertEquals("default", ArrayHelper.get(null, 0, "default"));
+    }
+
+    @Test
+    void testGetWithoutDefaultValue() {
+        // 测试用例：正常情况
+        Integer[] arr1 = {1, 2, 3};
+        assertEquals(2, ArrayHelper.get(arr1, 1));
+
+        // 测试用例：索引小于0
+        var defaultValue1 = (Integer) ObjectHelper.getDefaultValue(arr1.getClass().getComponentType());
+        assertEquals(defaultValue1, ArrayHelper.get(arr1, -1));
+
+        // 测试用例：索引大于数组长度
+        var defaultValue2 = (Integer) ObjectHelper.getDefaultValue(arr1.getClass().getComponentType());
+        assertEquals(defaultValue2, ArrayHelper.get(arr1, 3));
+
+        // 测试用例：数组为null
+        var defaultValue3 = (Integer) ObjectHelper.getDefaultValue(arr1.getClass().getComponentType());
+        assertEquals(defaultValue3, ArrayHelper.get(null, 0));
     }
 }
 
