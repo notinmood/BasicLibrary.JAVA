@@ -361,4 +361,22 @@ class StringHelperTest {
         assertFalse(StringHelper.isContains("Hello, world!", "WORLD"));
         assertTrue(StringHelper.isContains("Hello, world!", "world"));
     }
+
+    @Test
+    void testIsBlank() {
+        // noinspection all
+        assertTrue(StringHelper.isBlank(null));
+        assertTrue(StringHelper.isBlank(""));
+        assertTrue(StringHelper.isBlank(" "));
+        assertFalse(StringHelper.isBlank("Hello, world!"));
+    }
+
+    @Test
+    void testIsEmpty() {
+        // noinspection all
+        assertTrue(StringHelper.isEmpty(null));
+        assertTrue(StringHelper.isEmpty(""));
+        assertFalse(StringHelper.isEmpty(" "));
+        assertFalse(StringHelper.isEmpty("Hello, world!"));
+    }
 }

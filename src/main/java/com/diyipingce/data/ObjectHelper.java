@@ -309,7 +309,7 @@ public class ObjectHelper {
      * @param <T> 变量类型
      * @return true：对象为非空；false：对象不为非空
      */
-    public static <T> boolean notEmpty(T obj) {
+    public static <T> boolean isNotEmpty(T obj) {
         return !empty(obj);
     }
 

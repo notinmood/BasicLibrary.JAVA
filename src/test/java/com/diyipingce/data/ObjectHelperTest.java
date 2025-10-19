@@ -109,6 +109,7 @@ class ObjectHelperTest {
         assertTrue(ObjectHelper.isWrapperType((Character) 'a'));
         assertTrue(ObjectHelper.isWrapperType((Short) (short) 0));
 
+        // noinspection all
         assertFalse(ObjectHelper.isWrapperType(null));
 
         assertFalse(ObjectHelper.isWrapperType(0));
@@ -169,6 +170,7 @@ class ObjectHelperTest {
 
     @Test
     void testIsWrapperTypeWithNull() {
+        // noinspection all
         assertFalse(ObjectHelper.isWrapperType(null));
     }
 
