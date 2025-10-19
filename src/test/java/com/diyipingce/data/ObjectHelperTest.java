@@ -285,4 +285,32 @@ class ObjectHelperTest {
     void testEmptyWithNonCollectionObject() {
         assertFalse(ObjectHelper.empty(new Object()));
     }
+
+    @Test
+    void testEmptyWithPrimitiveType() {
+        int i = 0;
+        int j = 1;
+        assertTrue(ObjectHelper.empty(i));
+        assertFalse(ObjectHelper.empty(j));
+
+        assertTrue(ObjectHelper.empty((short) 0));
+        assertFalse(ObjectHelper.empty((short) 1));
+
+        assertTrue(ObjectHelper.empty((byte) 0));
+        assertFalse(ObjectHelper.empty((byte) 1));
+
+        assertFalse(ObjectHelper.empty(' '));
+        assertFalse(ObjectHelper.empty('a'));
+        assertFalse(ObjectHelper.empty((char) ' '));
+        assertFalse(ObjectHelper.empty((char) 'a'));
+
+        // noinspection all
+        assertFalse(ObjectHelper.empty(true));
+        // noinspection all
+        assertTrue(ObjectHelper.empty(false));
+        // noinspection all
+        assertFalse(ObjectHelper.empty((boolean) true));
+        // noinspection all
+        assertTrue(ObjectHelper.empty((boolean) false));
+    }
 }

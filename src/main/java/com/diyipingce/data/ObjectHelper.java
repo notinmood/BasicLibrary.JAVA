@@ -295,10 +295,9 @@ public class ObjectHelper {
      * 判断给定的的对象是否为空（empty的别名）
      *
      * @param obj 待判断的对象
-     * @param <T> 变量类型
      * @return true：对象为空；false：对象不为空
      */
-    public static <T> boolean isEmpty(T obj) {
+    public static  boolean isEmpty(Object obj) {
         return empty(obj);
     }
 
@@ -306,10 +305,9 @@ public class ObjectHelper {
      * 判断给定的的对象是否为非空
      *
      * @param obj 待判断的对象
-     * @param <T> 变量类型
      * @return true：对象为非空；false：对象不为非空
      */
-    public static <T> boolean isNotEmpty(T obj) {
+    public static  boolean isNotEmpty(Object obj) {
         return !empty(obj);
     }
 
@@ -321,24 +319,44 @@ public class ObjectHelper {
      * @return true：对象为空；false：对象不为空
      */
     public static <T> boolean empty(T obj) {
-        // noinspection all
-        if (obj == null) {
-            return true;
-        }
-
-        if (obj instanceof String str) {
-            return str.isEmpty();
-        }
-
-        if (obj instanceof Object[] arr) {
-            return arr.length == 0;
-        }
-
-        if (obj instanceof Collection<?> col) {
-            return col.isEmpty();
-        }
-
-        return false;
+        return switch (obj) {
+            case null -> true;
+            case String str -> str.isEmpty();
+            case Object[] arr -> arr.length == 0;
+            case Collection<?> col -> col.isEmpty();
+            default -> false;
+        };
     }
 
+    public static boolean empty(int obj) {
+        return obj == 0;
+    }
+
+    public static boolean empty(long obj) {
+        return obj == 0L;
+    }
+
+    public static boolean empty(double obj) {
+        return obj == 0.0;
+    }
+
+    public static boolean empty(float obj) {
+        return obj == 0.0f;
+    }
+
+    public static boolean empty(boolean obj) {
+        return !obj;
+    }
+
+    public static boolean empty(byte obj) {
+        return obj == 0;
+    }
+
+    public static boolean empty(char obj) {
+        return obj == '\u0000';
+    }
+
+    public static boolean empty(short obj) {
+        return obj == 0;
+    }
 }
