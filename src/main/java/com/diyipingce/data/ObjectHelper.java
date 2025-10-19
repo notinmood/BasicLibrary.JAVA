@@ -235,7 +235,7 @@ public class ObjectHelper {
     }
 
     /**
-     * 检查对象是否是基本类型的包装类实例
+     * 检查对象是否为（基本类型的）包装类型的实例
      */
     public static boolean isWrapperType(Object obj) {
         if (obj == null) {
