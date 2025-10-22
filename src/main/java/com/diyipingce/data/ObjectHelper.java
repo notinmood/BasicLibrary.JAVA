@@ -14,6 +14,7 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
+import java.util.Objects;
 import java.util.Set;
 
 public class ObjectHelper {
@@ -309,6 +310,17 @@ public class ObjectHelper {
 
         // 引用类型默认返回null
         return null;
+    }
+
+    /**
+     * 判断两个对象是否相等
+     *
+     * @param value1 对象1
+     * @param value2 对象2
+     * @return true: 对象相等; false: 对象不相等
+     */
+    public static boolean equals(Object value1, Object value2) {
+        return Objects.equals(value1, value2);
     }
 
     /**

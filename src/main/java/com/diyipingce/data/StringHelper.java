@@ -4,6 +4,7 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * 字符串处理工具类
@@ -159,6 +160,17 @@ public class StringHelper {
         }
 
         return false;
+    }
+
+    /**
+     * 判断字符串是否相等
+     *
+     * @param value1 字符串1
+     * @param value2 字符串2
+     * @return true: 字符串相等; false: 字符串不相等
+     */
+    public static boolean equals(String value1, String value2) {
+        return Objects.equals(value1, value2);
     }
 
     /**
