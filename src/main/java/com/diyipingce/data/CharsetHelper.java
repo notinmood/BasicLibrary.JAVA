@@ -19,11 +19,15 @@ import java.util.stream.Stream;
 
 public class CharsetHelper {
     //定义一个常量
-    public static final String GB2312 = "GB2312";
-    public static final String GBK = "GBK";
-    public static final String UTF_8 = "UTF-8";
-    public static final String UTF_16 = "UTF-16";
-    public static final String ISO_8859_1 = "ISO-8859-1";
+    public static final String GB2312_NAME = "GB2312";
+    public static final String GBK_NAME = "GBK";
+    public static final String UTF_8_NAME = "UTF-8";
+
+    public static final Charset GB2312 = getGB2312();
+    public static final Charset GBK = getGBK();
+    public static final Charset UTF_8 = getUTF8();
+    public static final Charset UTF8 = getUTF8();
+
 
     private CharsetHelper() {
     }
@@ -49,7 +53,7 @@ public class CharsetHelper {
      * @return GB2312字符集
      */
     public static Charset getGB2312() {
-        return getCharset(GB2312);
+        return getCharset(GB2312_NAME);
     }
 
     /**
@@ -58,7 +62,28 @@ public class CharsetHelper {
      * @return GBK字符集
      */
     public static Charset getGBK() {
-        return getCharset(GBK);
+        return getCharset(GBK_NAME);
+    }
+
+    /**
+     * 获取UTF-8的字符集
+     * （跟getUTF_8互为别名）
+     *
+     * @return UTF-8字符集
+     */
+    public static Charset getUTF8() {
+        return StandardCharsets.UTF_8;
+    }
+
+    /**
+     * 获取UTF-8的字符集
+     * （跟getUTF8互为别名）
+     *
+     * @return UTF-8字符集
+     */
+    @SuppressWarnings("all")
+    public static Charset getUTF_8() {
+        return getUTF8();
     }
 
 }
