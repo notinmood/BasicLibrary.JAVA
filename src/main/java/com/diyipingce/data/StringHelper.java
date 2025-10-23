@@ -163,14 +163,42 @@ public class StringHelper {
     }
 
     /**
-     * 判断字符串是否相等
+     * 判断字符串是否相等(默认大小写敏感)
      *
      * @param value1 字符串1
      * @param value2 字符串2
      * @return true: 字符串相等; false: 字符串不相等
      */
     public static boolean equals(String value1, String value2) {
+        return equals(value1, value2, false);
+    }
+
+    /**
+     * 判断字符串是否相等
+     *
+     * @param value1     字符串1
+     * @param value2     字符串2
+     * @param ignoreCase 是否忽略大小写
+     * @return true: 字符串相等; false: 字符串不相等
+     */
+    public static boolean equals(String value1, String value2, boolean ignoreCase) {
+        if (ignoreCase && value1 != null && value2 != null) {
+            value1 = value1.toLowerCase();
+            value2 = value2.toLowerCase();
+        }
+
         return Objects.equals(value1, value2);
+    }
+
+    /**
+     * 判断字符串是否相等(忽略大小写)
+     *
+     * @param value1 字符串1
+     * @param value2 字符串2
+     * @return true: 字符串相等; false: 字符串不相等
+     */
+    public static boolean equalsIgnoreCase(String value1, String value2) {
+        return equals(value1, value2, true);
     }
 
     /**

@@ -438,4 +438,81 @@ class StringHelperTest {
         String result = StringHelper.format(contentWithPlaceholder, realValueList);
         assertEquals("I live in Shanghai", result);
     }
+
+    @Test
+    void testEquals_DefaultCaseSensitive() {
+        assertTrue(StringHelper.equals("Hello", "Hello"));
+        assertFalse(StringHelper.equals("Hello", "hello"));
+    }
+
+    @Test
+    void testEquals_IgnoreCase() {
+        assertTrue(StringHelper.equals("Hello", "hello", true));
+        assertTrue(StringHelper.equals("HELLO", "hello", true));
+        assertTrue(StringHelper.equals("hello", "HELLO", true));
+        assertFalse(StringHelper.equals("Hello", "world", true));
+    }
+
+    @Test
+    void testEquals_NullValues() {
+        assertTrue(StringHelper.equals(null, null));
+        assertFalse(StringHelper.equals(null, "hello"));
+        assertFalse(StringHelper.equals("hello", null));
+    }
+
+    @Test
+    void testEquals_EmptyStrings() {
+        assertTrue(StringHelper.equals("", ""));
+        assertFalse(StringHelper.equals("", "hello"));
+        assertFalse(StringHelper.equals("hello", ""));
+    }
+
+    @Test
+    void testEquals_DefaultCaseSensitive_WithNulls() {
+        assertFalse(StringHelper.equals("Hello", null));
+        assertFalse(StringHelper.equals(null, "hello"));
+        assertTrue(StringHelper.equals(null, null));
+    }
+
+    @Test
+    void testEquals_IgnoreCase_WithNulls() {
+        assertFalse(StringHelper.equals("Hello", null, true));
+        assertFalse(StringHelper.equals(null, "hello", true));
+        assertTrue(StringHelper.equals(null, null, true));
+    }
+
+    @Test
+    void testEquals_IgnoreCase_WithEmptyStrings() {
+        assertTrue(StringHelper.equals("", "", true));
+        assertFalse(StringHelper.equals("", "hello", true));
+        assertFalse(StringHelper.equals("hello", "", true));
+    }
+
+    @Test
+    void testEquals_SpecialCharacters() {
+        assertTrue(StringHelper.equals("!@#", "!@#"));
+        assertFalse(StringHelper.equals("!@#", "!@# "));
+        assertTrue(StringHelper.equals("!@#", "!@#", true));
+    }
+
+    @Test
+    void testEquals_IgnoreCase_SpecialCharacters() {
+        assertTrue(StringHelper.equals("!@#", "!@#", true));
+        assertFalse(StringHelper.equals("!@#", "!@# ", true));
+    }
+
+    @Test
+    void testEquals_WithNumbers() {
+        assertTrue(StringHelper.equals("12345", "12345"));
+        assertFalse(StringHelper.equals("12345", "123456"));
+        assertFalse(StringHelper.equals("12345", "12345 "));
+        assertTrue(StringHelper.equals("12345", "12345", true));
+    }
+
+    @Test
+    void testEquals_IgnoreCase_WithNumbers() {
+        assertTrue(StringHelper.equals("12345", "12345", true));
+        assertFalse(StringHelper.equals("12345", "123456", true));
+        assertFalse(StringHelper.equals("12345", "12345 ", true));
+    }
 }
